@@ -1,6 +1,6 @@
 #!/bin/sh
 
-conflicts=$(git diff --name-only --diff-filter=U)
+conflicts=$(git diff --name-only --diff-filter=Ud --relative)
 
 if [ -z "$conflicts" ]; then
   echo "No conflicts :)"
