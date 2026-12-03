@@ -1,9 +1,19 @@
+# Prefer post-quantum key exchange algorithms
+KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+
+# Use RSA with GitHub
+Host github.com ssh.github.com
+  IgnoreUnknown UseKeychain
+  IdentityFile /Users/gabe/.ssh/id_rsa_github
+  IdentitiesOnly yes
+  PubkeyAcceptedAlgorithms rsa-sha2-512,rsa-sha2-256
+  AddKeysToAgent yes
+  UseKeychain yes
+  HostKeyAlgorithms rsa-sha2-512,rsa-sha2-256
+Host *
+
 Host i
     HostName i.gabebw.com
     Port 13425
     User gabe
 
-Host github.com
-  AddKeysToAgent yes
-  UseKeychain yes
-  IdentityFile ~/.ssh/id_ed25519
