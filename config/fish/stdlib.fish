@@ -27,6 +27,10 @@ function git_root
   git rev-parse --show-toplevel
 end
 
+function in_git_repo
+  git rev-parse --is-inside-work-tree &>/dev/null
+end
+
 # Is there anything:
 # a) staged but uncommitted, or
 # b) unstaged
