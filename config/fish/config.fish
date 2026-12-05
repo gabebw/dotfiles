@@ -291,8 +291,16 @@ alias ssh "TERM=xterm-256color command ssh"
 # Note that `fish_add_path` will prepend by default.
 # It is also universal by default, unless you pass "--path".
 
-# Add Homebrew to the path.
-brew shellenv | source
+# Inlined version of `brew shellenv | source` so that my config initializes faster
+set --global --export HOMEBREW_PREFIX "/opt/homebrew"
+set --global --export HOMEBREW_CELLAR "/opt/homebrew/Cellar"
+set --global --export HOMEBREW_REPOSITORY "/opt/homebrew"
+fish_add_path --global --move --path "/opt/homebrew/bin" "/opt/homebrew/sbin"
+if test -n "$MANPATH"
+    set --global --export MANPATH (string replace --regex '^:*(.*?):*$' ':$1' -- "$MANPATH")
+end
+set --query INFOPATH; or set INFOPATH ''
+set --global --export INFOPATH "/opt/homebrew/share/info" $INFOPATH
 
 # Ruby by default looks for openssl@1.1, which doesn't exist
 # $HOMEBREW_PREFIX is set by `brew shellenv`
