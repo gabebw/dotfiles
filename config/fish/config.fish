@@ -301,8 +301,6 @@ set -x RUBY_CONFIGURE_OPTS "--with-openssl-dir=$HOMEBREW_PREFIX/openssl@3"
 # Find Node commands from current project
 set PATH $PATH "./node_modules/.bin/"
 
-corepack enable
-
 # Postgres.app takes precedence
 fish_add_path --move --path /Applications/Postgres.app/Contents/Versions/latest/bin
 
