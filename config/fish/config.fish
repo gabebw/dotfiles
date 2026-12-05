@@ -302,6 +302,9 @@ end
 set --query INFOPATH; or set INFOPATH ''
 set --global --export INFOPATH "/opt/homebrew/share/info" $INFOPATH
 
+# Enable Mise in shims mode, which initializes faster
+fish_add_path --global --move --path ~/.local/share/mise/shims
+
 # Ruby by default looks for openssl@1.1, which doesn't exist
 # $HOMEBREW_PREFIX is set by `brew shellenv`
 set -x RUBY_CONFIGURE_OPTS "--with-openssl-dir=$HOMEBREW_PREFIX/openssl@3"
